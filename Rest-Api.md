@@ -124,21 +124,7 @@ Body: { name: String }
 {
     "success": true,
     "data": {
-        "messages": [
-            {
-                "_id": "5f32e6c0510a6e20881b91e3",
-                "text": "abc",
-                "chat": "5f32c6968836f30464c8d7c9",
-                "createdBy": {
-                    "username": "BigBear",
-                    "image": "https://upload.wikimedia.org/wikipedia/commons/7/71/2010-kodiak-bear-1.jpg",
-                    "_id": "5f32c53f50dad7144cae28c8",
-                    "createdAt": "2020-08-11T16:20:15.605Z"
-                },
-                "createdAt": "2020-08-11T18:43:12.239Z",
-                "__v": 0
-            }
-        ],
+        "messages": [],
         "connectedUsers": [],
         "_id": "5f32c6968836f30464c8d7c9",
         "name": "din-mamma",
