@@ -5,11 +5,18 @@ The sessionid is received with a cookie after successfully singing into a google
 ## Routes
 
 ### Redirects to the google sign-in page
-```GET /auth/google```
+```
+GET /auth/google?redirectUrl=https://somesite.com/foo
+```
 
-### Registers an account
+You are redirected to the url specified in the search params after successfully signing in.
+The sessionid is set as a cookie in the response.
+
+### Registers an account (protected)
 ```
 POST /api/v1/register
+
+Authorization: <?sessionid>
 
 Content-Type: application/json
 Body: { username: String, image: Url }
@@ -25,9 +32,11 @@ Body: { username: String, image: Url }
 }
 ```
 
-### Returns all chat rooms
+### Returns all chat rooms (protected)
 ```
 GET /api/v1/chats
+
+Authorization: <?sessionid>
 
 {
     "success": true,
@@ -64,9 +73,11 @@ GET /api/v1/chats
 ]
 ```
 
-### Returns information about a specific chat room from name
+### Returns information about a specific chat room from name (protected)
 ```
 GET /api/v1/chats/din-mamma
+
+Authorization: <?sessionid>
 
 {
     "success": true,
@@ -101,9 +112,11 @@ GET /api/v1/chats/din-mamma
 }
 ```
 
-### Creates a new chat room
+### Creates a new chat room (protected)
 ```
 POST /api/v1/chats
+
+Authorization: <?sessionid>
 
 Content-Type: application/json
 Body: { name: String }
@@ -141,9 +154,11 @@ Body: { name: String }
 }
 ```
 
-### Creates a new message
+### Creates a new message (protected)
 ```
 POST /api/v1/chats
+
+Authorization: <?sessionid>
 
 Content-Type: application/json
 Body: { chatName: String, text: String }
