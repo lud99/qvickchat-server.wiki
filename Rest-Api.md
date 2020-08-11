@@ -1,5 +1,5 @@
 ## Authentication
-Every request requires that the sessionid cookie is present, alternatively that the sessionid is included in the ```Authorization``` header.  
+Every protected request requires that the sessionid cookie is present, alternatively that the sessionid is included in the ```Authorization``` header.  
 The sessionid is received with a cookie after successfully singing into a google account.
 
 ## Routes
