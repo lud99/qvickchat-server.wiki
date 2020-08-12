@@ -2,6 +2,8 @@
 Every protected request requires that the sessionid cookie is present, alternatively that the sessionid is included in the ```Authorization``` header.  
 The sessionid is received with a cookie after successfully singing into a google account.
 
+If you are using JavaScript it's required to set ```withCredentials``` on the ```XMLHttpRequest``` object to ```true```, or else the sessionid cookie won't be sent as it is from a different domain. This is technically not required if both the client and server is running on the same domain, but it is required in production.
+
 ## Routes
 
 ### Redirects to the google sign-in page
@@ -16,7 +18,7 @@ The sessionid is set as a cookie in the response.
 ```
 POST /api/v1/register
 
-Authorization: <?sessionid>
+?Authorization: <sessionid>
 
 Content-Type: application/json
 Body: { username: String, image: Url }
@@ -32,11 +34,32 @@ Body: { username: String, image: Url }
 }
 ```
 
+### Gets information about the current session (protected)
+
+```
+GET api/v1/session
+
+?Authorization: <sessionid>
+
+{
+    "success": true,
+    "data": {
+        "_id": "5f33d6a479115f0c500de6bd",
+        "sessionId": "ahgsdasdghjerghasd",
+        "googleId": "10000023485471737373733",
+        "createdAt": "2020-08-12T11:46:44.212Z",
+        "expireAt": "2020-08-12T11:46:44.212Z",
+        "__ttl": "2020-09-11T11:46:44.213Z",
+        "__v": 0
+    }
+}
+```
+
 ### Returns all chat rooms (protected)
 ```
 GET /api/v1/chats
 
-Authorization: <?sessionid>
+?Authorization: <sessionid>
 
 {
     "success": true,
@@ -77,7 +100,7 @@ Authorization: <?sessionid>
 ```
 GET /api/v1/chats/din-mamma
 
-Authorization: <?sessionid>
+?Authorization: <sessionid>
 
 {
     "success": true,
@@ -116,7 +139,7 @@ Authorization: <?sessionid>
 ```
 POST /api/v1/chats
 
-Authorization: <?sessionid>
+?Authorization: <sessionid>
 
 Content-Type: application/json
 Body: { name: String }
@@ -144,7 +167,7 @@ Body: { name: String }
 ```
 POST /api/v1/chats
 
-Authorization: <?sessionid>
+?Authorization: <sessionid>
 
 Content-Type: application/json
 Body: { chatName: String, text: String }
