@@ -16,7 +16,7 @@ The sessionid is set as a cookie in the response.
 
 ### Registers an account (protected)
 ```
-POST /api/v1/register
+POST /api/v1/users/register
 
 ?Authorization: <sessionid>
 
